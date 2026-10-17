@@ -1,6 +1,6 @@
 ﻿namespace dotNETPR1
 {
-    internal class CaramelCandyFactory : BaseCandyFactory
+    internal class CaramelCandyFactory : BaseCandyFactory, IProducer<CaramelCandy>
     {
         protected override int CreateTime => 10;
         protected override int PackTime => 10;
@@ -10,6 +10,11 @@
         {
             Filling filling = new Filling(10);
             return new CaramelCandy(filling);
+        }
+
+        public CaramelCandy Produce()
+        {
+            return (CaramelCandy)CreateCandy();
         }
     }
 }

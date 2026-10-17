@@ -1,6 +1,6 @@
 ﻿namespace dotNETPR1
 {
-    internal class Wrapper
+    internal class Wrapper : IBoxItem
     {
         public float Cost { get; }
         private Candy candy;
@@ -14,6 +14,11 @@
         public Candy Unpack()
         {
             return candy;
+        }
+
+        public float GetTotalCost() 
+        {
+            return Cost + candy.CalcCost();
         }
     }
 }
