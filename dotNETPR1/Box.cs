@@ -20,7 +20,6 @@ namespace dotNETPR1
                 content[count] = item;
                 count++;
             }
-            
         }
 
         public void Clear() => count = 0;
@@ -61,6 +60,19 @@ namespace dotNETPR1
                 totalCost += item.GetTotalCost();
             }
             return totalCost;
+        }
+
+        public void Sort(Func<T, T, int> compareFunc)
+        {
+            Array.Sort(content, 0, count, Comparer<T>.Create((x, y) => compareFunc(x, y)));
+        }
+
+        public void ForEach(Action<T> action)
+        {
+            for (int i = 0; i < count; i++)
+            {
+                action(content[i]);
+            }
         }
     }
 }
