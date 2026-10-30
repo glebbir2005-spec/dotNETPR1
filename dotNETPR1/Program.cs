@@ -1,76 +1,55 @@
 ﻿using dotNETPR1;
+using System;
 
+Logger logger = new Logger();
+LogDestinations logTargets = new LogDestinations("execution_log.txt");
+
+logger.LogEvent += logTargets.WriteToConsole;
+logger.LogEvent += logTargets.WriteToFile;
+
+logger.Log("Инициализация", "Запуск фабрик");
 ICandyFactory caramelFactory = new CaramelCandyFactory();
 ICandyFactory classicFactory = new ClassicCandyFactory();
-
 Box<Wrapper> box = new Box<Wrapper>();
 
-Console.WriteLine("производство");
-
-Console.WriteLine("изготавливаем карамельную конфету");
+logger.Log("Производство", "Изготавливаем карамельную конфету");
 Candy caramelCandy = caramelFactory.CreateCandy();
 Wrapper wrappedCaramel = caramelFactory.PackCandy(caramelCandy);
 box.Add(wrappedCaramel);
-Console.WriteLine("карамельная конфета создана, упакована и добавлена в коробку");
+logger.Log("Добавление", wrappedCaramel.GetTotalCost());
 
-Console.WriteLine("\nизготавливаем классическую конфету");
+logger.Log("Производство", "Изготавливаем первую классическую конфету");
 Candy classicCandy = classicFactory.CreateCandy();
 Wrapper wrappedClassic = classicFactory.PackCandy(classicCandy);
 box.Add(wrappedClassic);
-Console.WriteLine("классическая конфета создана, упакована и добавлена в коробку.");
+logger.Log("Добавление", wrappedClassic.GetTotalCost());
 
-Console.WriteLine("\nизготавливаем еще одну классическую конфету...");
+logger.Log("Производство", "Изготавливаем вторую классическую конфету");
 Candy classicCandy2 = classicFactory.CreateCandy();
 Wrapper wrappedClassic2 = classicFactory.PackCandy(classicCandy2);
 box.Add(wrappedClassic2);
-Console.WriteLine("вторая классическая конфета создана, упакована и добавлена в коробку.");
+logger.Log("Добавление", wrappedClassic2.GetTotalCost());
 
-Console.WriteLine("\nдегустация");
-Console.Write("ем конфету 1: ");
+logger.Log("Дегустация", "Поедание конфет");
 wrappedCaramel.Unpack().Eat();
-Console.Write("ем конфету 2: ");
 wrappedClassic.Unpack().Eat();
 
-Console.WriteLine("\nстатистика");
-Console.WriteLine($"время работы карамельной фабрики: {caramelFactory.WorkTime}");
-Console.WriteLine($"время работы классической фабрики: {classicFactory.WorkTime}");
+logger.Log("Статистика", $"Время работы карамельной фабрики: {caramelFactory.WorkTime}");
+logger.Log("Статистика", $"Время работы классической фабрики: {classicFactory.WorkTime}");
+logger.Log("Статистика", $"Конфет в коробке: {box.Count}");
+logger.Log("Статистика", $"Стоимость коробки: {box.CalculateTotalCost()}");
 
-Console.WriteLine($"конфет в коробке: {box.Count}");
-Console.WriteLine($"стоимость коробки: {box.CalculateTotalCost()}");
-
-
-Console.WriteLine("\nработа с делегатами Func и Action ---");
-
+logger.Log("Операция", "Сортировка коллекции");
 Func<Wrapper, Wrapper, int> sortByCostDescending = (x, y) => y.GetTotalCost().CompareTo(x.GetTotalCost());
-
 box.Sort(sortByCostDescending);
 
-Console.WriteLine("содержимое коробки после сортировки по убыванию цены:");
-
+logger.Log("Операция", "Вывод отсортированного содержимого коробки");
 Action<Wrapper> printWrapperInfo = w =>
 {
     string candyType = w.Unpack().GetType().Name;
-    Console.WriteLine($"тип: {candyType}, итоговая стоимость: {w.GetTotalCost()}");
+    logger.Log("Элемент коробки", $"Тип: {candyType}, Итоговая стоимость: {w.GetTotalCost()}");
 };
-
 box.ForEach(printWrapperInfo);
 
-
-Console.WriteLine("\nдемонстрация обобщений");
-CaramelCandyFactory carFact = new CaramelCandyFactory();
-IProducer<CaramelCandy> caramelProducer = carFact;
-IProducer<Candy> generalProducer = caramelProducer;
-
-CaramelCandy caramelCandy2 = caramelProducer.Produce();
-Candy cc = caramelCandy2;
-
-Candy newCandy = generalProducer.Produce();
-
-IConsumer<Candy> person = new Person();
-IConsumer<CaramelCandy> caramelConsumer = person;
-
-person.Consume(caramelCandy2);
-caramelConsumer.Consume(caramelCandy2);
-person.Consume(newCandy);
-
+logger.Log("Завершение", "Программа выполнена");
 Console.ReadLine();
