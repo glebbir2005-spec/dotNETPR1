@@ -1,0 +1,9 @@
+﻿CaramelCreateTime=10
+CaramelPackTime=10
+CaramelWrapperCost=1
+CaramelFillingCost=10
+ClassicCreateTime=8
+ClassicPackTime=20
+ClassicWrapperCost=2
+ClassicFillingCost=15
+ClassicGlazeCost=10

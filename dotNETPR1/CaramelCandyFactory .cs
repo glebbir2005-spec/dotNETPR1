@@ -2,13 +2,19 @@
 {
     internal class CaramelCandyFactory : BaseCandyFactory, IProducer<CaramelCandy>
     {
-        protected override int CreateTime => 10;
-        protected override int PackTime => 10;
-        protected override float WrapperCost => 1;
+        private readonly FactoryConfig config;
 
+        public CaramelCandyFactory(FactoryConfig config)
+        {
+            this.config = config;
+        }
+
+        protected override int CreateTime => config.CaramelCreateTime;
+        protected override int PackTime => config.CaramelPackTime;
+        protected override float WrapperCost => config.CaramelWrapperCost;
         protected override Candy CreateSpecificCandy()
         {
-            Filling filling = new Filling(10);
+            Filling filling = new Filling(config.CaramelFillingCost);
             return new CaramelCandy(filling);
         }
 
