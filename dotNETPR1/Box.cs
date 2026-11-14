@@ -4,6 +4,7 @@ using System.Collections.Generic;
 
 namespace dotNETPR1
 {
+    internal delegate int ItemComparer<in T>(T x, T y);
     internal class Box<T> : ICollection<T> where T : IBoxItem
     {
         private const int capacity = 100;
@@ -62,6 +63,16 @@ namespace dotNETPR1
             return totalCost;
         }
 
+        public int Compare(int firstIndex, int secondIndex, ItemComparer<T> comparer)
+        {
+            if (firstIndex < 0 || firstIndex >= count)
+                throw new ArgumentOutOfRangeException(nameof(firstIndex));
+            if (secondIndex < 0 || secondIndex >= count)
+                throw new ArgumentOutOfRangeException(nameof(secondIndex));
+
+            return comparer(content[firstIndex], content[secondIndex]);
+        }
+
         public void Sort(Func<T, T, int> compareFunc)
         {
             Array.Sort(content, 0, count, Comparer<T>.Create((x, y) => compareFunc(x, y)));
@@ -74,5 +85,7 @@ namespace dotNETPR1
                 action(content[i]);
             }
         }
+
+
     }
 }

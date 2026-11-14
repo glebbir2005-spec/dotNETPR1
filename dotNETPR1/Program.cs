@@ -39,6 +39,11 @@ logger.Log("Статистика", $"Время работы классичес�
 logger.Log("Статистика", $"Конфет в коробке: {box.Count}");
 logger.Log("Статистика", $"Стоимость коробки: {box.CalculateTotalCost()}");
 
+logger.Log("Операция", "Сравнение первых двух элементов коробки");
+ItemComparer<Wrapper> compareByCost = (x, y) => x.GetTotalCost().CompareTo(y.GetTotalCost());
+int comparisonResult = box.Compare(0, 1, compareByCost);
+logger.Log("Результат сравнения", comparisonResult);
+
 logger.Log("Операция", "Сортировка коллекции");
 Func<Wrapper, Wrapper, int> sortByCostDescending = (x, y) => y.GetTotalCost().CompareTo(x.GetTotalCost());
 box.Sort(sortByCostDescending);
