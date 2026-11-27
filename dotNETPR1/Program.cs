@@ -1,5 +1,8 @@
 ﻿using dotNETPR1;
 using System;
+using System.IO;
+using System.Threading;
+using System.Threading.Tasks;
 
 Logger logger = new Logger();
 LogDestinations logTargets = new LogDestinations("execution_log.txt");
@@ -15,7 +18,7 @@ try
     ICandyFactory classicFactory = new ClassicCandyFactory(config);
     Box<Wrapper> box = new Box<Wrapper>();
 
-    logger.Log("Производство", "Изготавливаем карамельную конфету");
+    logger.Log("Производство", "Изготавливаем первую карамельную конфету");
     Candy caramelCandy = caramelFactory.CreateCandy();
     Wrapper wrappedCaramel = caramelFactory.PackCandy(caramelCandy);
     box.Add(wrappedCaramel);
@@ -32,6 +35,30 @@ try
     Wrapper wrappedClassic2 = classicFactory.PackCandy(classicCandy2);
     box.Add(wrappedClassic2);
     logger.Log("Добавление", wrappedClassic2.GetTotalCost());
+
+    logger.Log("Производство", "Изготавливаем вторую карамельную конфету");
+    Candy caramelCandy2 = caramelFactory.CreateCandy();
+    Wrapper wrappedCaramel2 = caramelFactory.PackCandy(caramelCandy2);
+    box.Add(wrappedCaramel2);
+    logger.Log("Добавление", wrappedCaramel2.GetTotalCost());
+
+    logger.Log("Производство", "Изготавливаем третью классическую конфету");
+    Candy classicCandy3 = classicFactory.CreateCandy();
+    Wrapper wrappedClassic3 = classicFactory.PackCandy(classicCandy3);
+    box.Add(wrappedClassic3);
+    logger.Log("Добавление", wrappedClassic3.GetTotalCost());
+
+    logger.Log("Производство", "Изготавливаем третью карамельную конфету");
+    Candy caramelCandy3 = caramelFactory.CreateCandy();
+    Wrapper wrappedCaramel3 = caramelFactory.PackCandy(caramelCandy3);
+    box.Add(wrappedCaramel3);
+    logger.Log("Добавление", wrappedCaramel3.GetTotalCost());
+
+    logger.Log("Производство", "Изготавливаем четвертую классическую конфету");
+    Candy classicCandy4 = classicFactory.CreateCandy();
+    Wrapper wrappedClassic4 = classicFactory.PackCandy(classicCandy4);
+    box.Add(wrappedClassic4);
+    logger.Log("Добавление", wrappedClassic4.GetTotalCost());
 
     logger.Log("Дегустация", "Поедание конфет");
     wrappedCaramel.Unpack().Eat();
@@ -52,9 +79,12 @@ try
     int comparisonResult = box.Compare(0, 1, compareByCost);
     logger.Log("Результат сравнения", comparisonResult);
 
-    logger.Log("Операция", "Сортировка коллекции");
+    logger.Log("Операция", $"Запуск асинхронной сортировки коллекции (Главный поток ID {Thread.CurrentThread.ManagedThreadId})");
     Func<Wrapper, Wrapper, int> sortByCostDescending = (x, y) => y.GetTotalCost().CompareTo(x.GetTotalCost());
-    box.Sort(sortByCostDescending);
+    Task sortTask = box.SortAsync(sortByCostDescending, logger, 200);
+
+    logger.Log("Главный поток", $"Основной поток (ID {Thread.CurrentThread.ManagedThreadId}) не заблокирован и ожидает завершения сортировки");
+    await sortTask;
 
     logger.Log("Операция", "Вывод отсортированного содержимого коробки");
     Action<Wrapper> printWrapperInfo = w =>
@@ -68,7 +98,7 @@ try
 }
 catch (CandyFactoryException ex)
 {
-    Console.WriteLine($"Обработка пользовательского исключения: {ex.Message}");
+    Console.WriteLine($"исключение: {ex.Message}");
 }
 catch (IOException ex)
 {

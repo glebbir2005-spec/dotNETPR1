@@ -6,6 +6,7 @@ namespace dotNETPR1
     internal class LogDestinations
     {
         private readonly string filePath;
+        private readonly object syncLock = new object();
 
         public LogDestinations(string filePath)
         {
@@ -14,12 +15,18 @@ namespace dotNETPR1
 
         public void WriteToConsole(string message)
         {
-            Console.WriteLine(message);
+            lock (syncLock)
+            {
+                Console.WriteLine(message);
+            }
         }
 
         public void WriteToFile(string message)
         {
-            File.AppendAllText(filePath, message + Environment.NewLine);
+            lock (syncLock)
+            {
+                File.AppendAllText(filePath, message + Environment.NewLine);
+            }
         }
     }
 }
