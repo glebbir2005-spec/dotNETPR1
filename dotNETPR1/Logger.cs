@@ -2,7 +2,7 @@
 
 namespace dotNETPR1
 {
-    internal class Logger
+    public class Logger
     {
         private readonly object logLock = new object();
 

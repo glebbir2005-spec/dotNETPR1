@@ -1,8 +1,12 @@
 ﻿namespace dotNETPR1
 {
-    internal class Filling
+    public class Filling
     {
-        public float Cost { get; }
+        public float Cost { get; set; }
+
+        public Filling()
+        {
+        }
 
         public Filling(float cost)
         {

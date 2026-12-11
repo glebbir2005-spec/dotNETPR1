@@ -6,9 +6,13 @@ using System.Threading.Tasks;
 
 namespace dotNETPR1
 {
-    internal class ClassicCandy: Candy
+    public class ClassicCandy : Candy
     {
-        private Glaze Glaze {  get; set; }
+        public Glaze Glaze { get; set; }
+
+        public ClassicCandy()
+        {
+        }
 
         public ClassicCandy(Filling filling, Glaze glaze)
         {

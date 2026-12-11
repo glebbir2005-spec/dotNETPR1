@@ -1,8 +1,18 @@
-﻿namespace dotNETPR1
+﻿using System;
+
+namespace dotNETPR1
 {
-    internal class CaramelCandy: Candy
+    public class CaramelCandy : Candy
     {
-        public CaramelCandy(Filling filling) { Filling = filling; }
+        public CaramelCandy()
+        {
+        }
+
+        public CaramelCandy(Filling filling)
+        {
+            Filling = filling;
+        }
+
         public override void Eat()
         {
             Console.WriteLine("карамель");

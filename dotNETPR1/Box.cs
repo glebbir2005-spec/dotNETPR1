@@ -8,8 +8,8 @@ using System.Threading.Tasks;
 
 namespace dotNETPR1
 {
-    internal delegate int ItemComparer<in T>(T x, T y);
-    internal class Box<T> : ICollection<T> where T : IBoxItem
+    public delegate int ItemComparer<in T>(T x, T y);
+    public class Box<T> : ICollection<T> where T : IBoxItem
     {
         private const int capacity = 100;
         private readonly T[] content = new T[capacity];

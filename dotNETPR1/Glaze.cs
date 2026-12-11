@@ -1,8 +1,12 @@
 ﻿namespace dotNETPR1
 {
-    internal class Glaze
+    public class Glaze
     {
-        public float Cost { get; }
+        public float Cost { get; set; }
+
+        public Glaze()
+        {
+        }
 
         public Glaze(float cost)
         {

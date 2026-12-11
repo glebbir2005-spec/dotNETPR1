@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace dotNETPR1
 {
-    internal interface IBoxItem
+    public interface IBoxItem
     {
         float GetTotalCost();
     }

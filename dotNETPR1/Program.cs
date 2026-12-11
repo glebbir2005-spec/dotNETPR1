@@ -94,6 +94,31 @@ try
     };
     box.ForEach(printWrapperInfo);
 
+    IBoxSerializer<Wrapper>[] serializers =
+    {
+        new JsonBoxSerializer<Wrapper>(logger),
+        new XmlBoxSerializer<Wrapper>(logger)
+    };
+
+    foreach (IBoxSerializer<Wrapper> serializer in serializers)
+    {
+        string filePath = $"box.{serializer.FormatName.ToLowerInvariant()}";
+        logger.Log("Сериализация", $"Работа через единый интерфейс IBoxSerializer<Wrapper> с форматом {serializer.FormatName}");
+
+        try
+        {
+            serializer.Serialize(box, filePath);
+            Box<Wrapper> deserializedBox = serializer.Deserialize(filePath);
+
+            logger.Log("Проверка десериализации", $"Формат: {serializer.FormatName}, конфет в восстановленной коробке: {deserializedBox.Count}, общая стоимость: {deserializedBox.CalculateTotalCost()}");
+            deserializedBox.ForEach(printWrapperInfo);
+        }
+        catch (NotImplementedException ex)
+        {
+            logger.Log("Заглушка", ex.Message);
+        }
+    }
+
     logger.Log("Завершение", "Программа выполнена");
 }
 catch (CandyFactoryException ex)

@@ -1,8 +1,12 @@
-﻿namespace dotNETPR1
+﻿using System.Xml.Serialization;
+
+namespace dotNETPR1
 {
-    internal abstract class Candy
+    [XmlInclude(typeof(CaramelCandy))]
+    [XmlInclude(typeof(ClassicCandy))]
+    public abstract class Candy
     {
-        protected Filling Filling { get; set; }
+        public Filling Filling { get; set; }
 
         public abstract void Eat();
         public abstract float CalcCost();

@@ -1,24 +1,28 @@
 ﻿namespace dotNETPR1
 {
-    internal class Wrapper : IBoxItem
+    public class Wrapper : IBoxItem
     {
-        public float Cost { get; }
-        private Candy candy;
+        public float Cost { get; set; }
+        public Candy Candy { get; set; }
 
-        public Wrapper(Candy candy, float cost) 
-        { 
-            this.candy = candy;
+        public Wrapper()
+        {
+        }
+
+        public Wrapper(Candy candy, float cost)
+        {
+            Candy = candy;
             Cost = cost;
         }
 
         public Candy Unpack()
         {
-            return candy;
+            return Candy;
         }
 
-        public float GetTotalCost() 
+        public float GetTotalCost()
         {
-            return Cost + candy.CalcCost();
+            return Cost + Candy.CalcCost();
         }
     }
 }
